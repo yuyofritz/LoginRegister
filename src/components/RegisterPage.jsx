@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Form, Button, Container, Alert } from 'react-bootstrap';
 
 const RegisterPage = () => {
     const [email, setEmail] = useState('');
@@ -24,34 +25,25 @@ const RegisterPage = () => {
     };
 
     return (
-        <div>
-            <h2>Registro</h2>
-            <form onSubmit={handleSubmit}>
-                <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Email"
-                    required
-                />
-                <input
-                    type="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Contraseña"
-                    required
-                />
-                <input
-                    type="password"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    placeholder="Confirmar contraseña"
-                    required
-                />
-                <button type="submit">Enviar</button>
-            </form>
-            {message && <p>{message}</p>}
-        </div>
+        <Container className="mt-5">
+            <h2 className="text-center">Registro</h2>
+            <Form onSubmit={handleSubmit} className="w-50 mx-auto">
+                <Form.Group className="mb-3">
+                    <Form.Label>Email</Form.Label>
+                    <Form.Control type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" required />
+                </Form.Group>
+                <Form.Group className="mb-3">
+                    <Form.Label>Contraseña</Form.Label>
+                    <Form.Control type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Contraseña" required />
+                </Form.Group>
+                <Form.Group className="mb-3">
+                    <Form.Label>Confirmar contraseña</Form.Label>
+                    <Form.Control type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} placeholder="Confirmar contraseña" required />
+                </Form.Group>
+                <Button variant="primary" type="submit" className="w-100">Enviar</Button>
+            </Form>
+            {message && <Alert variant={message.includes('exitoso') ? 'success' : 'danger'} className="mt-3 w-50 mx-auto">{message}</Alert>}
+        </Container>
     );
 };
 
